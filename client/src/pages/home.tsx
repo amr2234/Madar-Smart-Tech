@@ -17,13 +17,13 @@ export default function Home() {
   }, [lang]);
 
   return (
-    <div className="min-h-screen bg-background overflow-x-hidden">
+    <div className="min-h-screen bg-background overflow-x-hidden selection:bg-primary/20">
       <Navbar lang={lang} onLangChange={setLang} />
       <Hero lang={lang} />
-      <div className="relative z-10 bg-background">
-        <About />
+      <div className="relative z-10">
+        <About lang={lang} />
         <Services lang={lang} />
-        <WhyChooseUs />
+        <WhyChooseUs lang={lang} />
         <Portfolio />
         <Contact />
       </div>

@@ -1,78 +1,132 @@
 import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 
-export default function About() {
+interface AboutProps {
+  lang?: "ar" | "en";
+}
+
+export default function About({ lang = "ar" }: AboutProps) {
+  const isAr = lang === "ar";
+  
+  const content = {
+    ar: {
+      tag: "عن الريادة للتقنية",
+      title: "نصنع مستقبل التقنية في المملكة",
+      p1: "تأسست الريادة للتقنية في قلب الرياض، وهي ملتزمة بتسريع التحول الرقمي في المملكة العربية السعودية. نحن نجمع بين فهمنا العميق للسوق المحلي وأعلى المعايير التكنولوجية العالمية.",
+      p2: "مهمتنا تتماشى تماماً مع رؤية 2030: بناء اقتصاد رقمي مزدهر من خلال الابتكار والخبرة والالتزام الراسخ بالجودة.",
+      features: [
+        "شركة سعودية 100% مطورة محلياً",
+        "منهجية تطوير رشيقة (Agile)",
+        "أمن معلومات بمستوى المؤسسات الكبرى",
+        "دعم فني محلي على مدار الساعة"
+      ],
+      stats: {
+        years: "10+",
+        yearsLabel: "سنوات من التميز",
+        projects: "500+",
+        projectsLabel: "مشروع مكتمل"
+      }
+    },
+    en: {
+      tag: "About Al-Riyadah Tech",
+      title: "Pioneering the Future of Tech in the Kingdom",
+      p1: "Founded in the heart of Riyadh, Al-Riyadah Tech is committed to accelerating Saudi Arabia's digital transformation. We blend deep local market insights with global technology standards.",
+      p2: "Our mission aligns perfectly with Vision 2030: building a thriving digital economy through innovation, expertise, and unwavering dedication to quality.",
+      features: [
+        "100% Saudi Owned & Operated",
+        "Agile Development Methodology",
+        "Enterprise-Grade Security",
+        "24/7 Local Expert Support"
+      ],
+      stats: {
+        years: "10+",
+        yearsLabel: "Years of Excellence",
+        projects: "500+",
+        projectsLabel: "Projects Delivered"
+      }
+    }
+  };
+
+  const t = content[lang];
+
   return (
-    <section id="about" className="py-24 bg-background overflow-hidden">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
+    <section id="about" className="py-32 bg-background overflow-hidden">
+      <div className="container mx-auto px-4 md:px-8">
+        <div className="flex flex-col lg:flex-row items-center gap-20">
           <motion.div 
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: isAr ? 50 : -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
             className="lg:w-1/2"
           >
-            <div className="relative">
-              <div className="absolute -top-4 -left-4 w-24 h-24 bg-secondary/20 rounded-full blur-xl" />
-              <div className="relative z-10 bg-gradient-to-br from-primary to-primary/80 p-1 rounded-2xl">
-                <div className="bg-background rounded-xl p-8 md:p-12 shadow-2xl">
-                   <h3 className="text-8xl font-serif font-bold text-primary/10 absolute top-4 right-8 select-none">AR</h3>
-                   <div className="space-y-6 relative z-10">
-                      <div className="flex items-start gap-4">
-                        <div className="mt-1 bg-secondary/10 p-2 rounded-lg">
-                          <span className="text-3xl font-bold text-secondary">10+</span>
-                        </div>
-                        <div>
-                          <h4 className="text-xl font-bold">Years of Excellence</h4>
-                          <p className="text-muted-foreground">Serving the Kingdom with pride.</p>
-                        </div>
+            <div className="relative p-2">
+              <div className="absolute -top-10 -left-10 w-40 h-40 bg-primary/5 rounded-full blur-3xl" />
+              <div className="relative z-10 glass-card p-10 md:p-16 rounded-[2rem] shadow-2xl overflow-hidden group">
+                 <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 transition-transform duration-700 group-hover:scale-150" />
+                 <h3 className="text-[12rem] font-serif font-bold text-primary/[0.03] absolute -bottom-10 right-0 select-none">AR</h3>
+                 <div className="space-y-12 relative z-10">
+                    <div className="flex items-center gap-6">
+                      <div className="bg-secondary/10 p-4 rounded-2xl">
+                        <span className="text-4xl font-bold text-secondary">{t.stats.years}</span>
                       </div>
-                      <div className="w-full h-[1px] bg-border" />
-                      <div className="flex items-start gap-4">
-                        <div className="mt-1 bg-secondary/10 p-2 rounded-lg">
-                          <span className="text-3xl font-bold text-secondary">500+</span>
-                        </div>
-                        <div>
-                          <h4 className="text-xl font-bold">Projects Delivered</h4>
-                          <p className="text-muted-foreground">Across government & private sectors.</p>
-                        </div>
+                      <div>
+                        <h4 className="text-xl font-bold">{t.stats.yearsLabel}</h4>
+                        <p className="text-muted-foreground text-sm italic">{isAr ? "نخدم المملكة بكل فخر" : "Serving the Kingdom with pride"}</p>
                       </div>
-                   </div>
-                </div>
+                    </div>
+                    <div className="w-full h-[1px] bg-border/50" />
+                    <div className="flex items-center gap-6">
+                      <div className="bg-secondary/10 p-4 rounded-2xl">
+                        <span className="text-4xl font-bold text-secondary">{t.stats.projects}</span>
+                      </div>
+                      <div>
+                        <h4 className="text-xl font-bold">{t.stats.projectsLabel}</h4>
+                        <p className="text-muted-foreground text-sm italic">{isAr ? "عبر القطاعين الحكومي والخاص" : "Across government & private sectors"}</p>
+                      </div>
+                    </div>
+                 </div>
               </div>
             </div>
           </motion.div>
 
           <motion.div 
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: isAr ? -50 : 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
             className="lg:w-1/2"
           >
-            <h2 className="text-sm font-bold text-primary uppercase tracking-widest mb-2">About Al-Riyadah Tech</h2>
-            <h3 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-6">Pioneering the Future of Technology in Saudi Arabia</h3>
-            <p className="text-muted-foreground text-lg mb-6 leading-relaxed">
-              Founded in Riyadh, Al-Riyadah Tech is committed to accelerating the Kingdom's digital transformation. We combine local market understanding with global technology standards to deliver innovative software solutions.
+            <span className="inline-block text-xs font-bold text-primary uppercase tracking-[0.2em] mb-4 border-b-2 border-secondary/50 pb-1">
+              {t.tag}
+            </span>
+            <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-8 leading-tight">
+              {t.title}
+            </h2>
+            <p className="text-muted-foreground text-xl mb-6 leading-relaxed font-light">
+              {t.p1}
             </p>
-            <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-              Our mission aligns perfectly with Vision 2030: to build a thriving digital economy through innovation, expertise, and unwavering dedication to quality.
+            <p className="text-muted-foreground text-xl mb-10 leading-relaxed font-light">
+              {t.p2}
             </p>
 
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {[
-                "100% Saudi Owned & Operated",
-                "Agile Development Methodology",
-                "Enterprise-Grade Security",
-                "24/7 Local Support Support"
-              ].map((item, i) => (
-                <li key={i} className="flex items-center gap-2">
-                  <CheckCircle2 className="w-5 h-5 text-secondary" />
-                  <span className="font-medium text-foreground">{item}</span>
-                </li>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {t.features.map((item, i) => (
+                <motion.div 
+                  key={i} 
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="flex items-center gap-3 group"
+                >
+                  <div className="bg-primary/5 p-1 rounded-full group-hover:bg-primary/10 transition-colors">
+                    <CheckCircle2 className="w-5 h-5 text-secondary" />
+                  </div>
+                  <span className="font-medium text-foreground/80">{item}</span>
+                </motion.div>
               ))}
-            </ul>
+            </div>
           </motion.div>
         </div>
       </div>
