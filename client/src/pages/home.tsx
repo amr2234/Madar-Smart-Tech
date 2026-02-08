@@ -6,17 +6,27 @@ import WhyChooseUs from "@/components/why-choose-us";
 import Portfolio from "@/components/portfolio";
 import Contact from "@/components/contact";
 import Footer from "@/components/footer";
+import { useState, useEffect } from "react";
 
 export default function Home() {
+  const [lang, setLang] = useState<"ar" | "en">("ar");
+
+  useEffect(() => {
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      <Hero />
-      <About />
-      <Services />
-      <WhyChooseUs />
-      <Portfolio />
-      <Contact />
+    <div className="min-h-screen bg-background overflow-x-hidden">
+      <Navbar lang={lang} onLangChange={setLang} />
+      <Hero lang={lang} />
+      <div className="relative z-10 bg-background">
+        <About />
+        <Services lang={lang} />
+        <WhyChooseUs />
+        <Portfolio />
+        <Contact />
+      </div>
       <Footer />
     </div>
   );

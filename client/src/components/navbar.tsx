@@ -4,9 +4,15 @@ import { Menu, X, Globe } from "lucide-react";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 
-export default function Navbar() {
+interface NavbarProps {
+  lang: "ar" | "en";
+  onLangChange: (lang: "ar" | "en") => void;
+}
+
+export default function Navbar({ lang, onLangChange }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const isAr = lang === "ar";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,11 +23,11 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "About", href: "#about" },
-    { name: "Services", href: "#services" },
-    { name: "Why Us", href: "#why-us" },
-    { name: "Portfolio", href: "#portfolio" },
-    { name: "Contact", href: "#contact" },
+    { name: isAr ? "عن الشركة" : "About", href: "#about" },
+    { name: isAr ? "خدماتنا" : "Services", href: "#services" },
+    { name: isAr ? "لماذا نحن" : "Why Us", href: "#why-us" },
+    { name: isAr ? "أعمالنا" : "Portfolio", href: "#portfolio" },
+    { name: isAr ? "اتصل بنا" : "Contact", href: "#contact" },
   ];
 
   const scrollToSection = (id: string) => {
@@ -45,7 +51,7 @@ export default function Navbar() {
         <Link href="/" className="text-2xl font-serif font-bold text-primary flex items-center gap-2 cursor-pointer">
           <span className="bg-primary text-white w-10 h-10 flex items-center justify-center rounded-lg">AR</span>
           <span className={cn("transition-colors", scrolled ? "text-foreground" : "text-white")}>
-            Al-Riyadah
+            {isAr ? "الريادة" : "Al-Riyadah"}
           </span>
         </Link>
 
@@ -63,16 +69,22 @@ export default function Navbar() {
               {link.name}
             </button>
           ))}
+          
+          <button 
+            onClick={() => onLangChange(isAr ? "en" : "ar")}
+            className={cn("flex items-center gap-1 text-sm font-medium", scrolled ? "text-foreground" : "text-white")}
+          >
+            <Globe className="w-4 h-4" />
+            {isAr ? "English" : "العربية"}
+          </button>
+
           <Button 
             variant="default" 
             className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-semibold"
             onClick={() => scrollToSection("#contact")}
           >
-            Get a Quote
+            {isAr ? "ابدأ مشروعك" : "Get a Quote"}
           </Button>
-          <button className={cn("ml-2", scrolled ? "text-foreground" : "text-white")}>
-            <Globe className="w-5 h-5" />
-          </button>
         </div>
 
         {/* Mobile Nav Toggle */}
@@ -91,16 +103,26 @@ export default function Navbar() {
             <button
               key={link.name}
               onClick={() => scrollToSection(link.href)}
-              className="text-left py-2 font-medium hover:text-primary"
+              className="text-right py-2 font-medium hover:text-primary"
             >
               {link.name}
             </button>
           ))}
+          <button 
+            onClick={() => {
+              onLangChange(isAr ? "en" : "ar");
+              setIsOpen(false);
+            }}
+            className="text-right py-2 font-medium flex items-center justify-end gap-2"
+          >
+            <Globe className="w-4 h-4" />
+            {isAr ? "English" : "العربية"}
+          </button>
           <Button 
             className="w-full bg-secondary text-secondary-foreground"
             onClick={() => scrollToSection("#contact")}
           >
-            Get a Quote
+            {isAr ? "ابدأ مشروعك" : "Get a Quote"}
           </Button>
         </div>
       )}

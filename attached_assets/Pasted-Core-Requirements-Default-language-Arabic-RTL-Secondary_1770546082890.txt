@@ -1,0 +1,66 @@
+Core Requirements:
+- Default language: Arabic (RTL).
+- Secondary language: English (LTR) with a language switcher.
+- The website represents a high-end Saudi software & technology company.
+- Design level should match top Saudi enterprise and government software companies.
+- Focus on professionalism, trust, innovation, and Vision 2030 alignment.
+
+Hero Section:
+- Full-width hero section with a high-quality TECH VIDEO background.
+- Video style:
+  - Futuristic technology visuals (AI, data, smart cities, code, servers, digital transformation).
+  - Subtle dark overlay to keep text readable.
+  - Smooth fade-in on page load.
+- Animated Arabic headline over the video.
+- Supporting subtext explaining digital transformation in Saudi Arabia.
+- Primary CTA button (e.g., "ابدأ مشروعك معنا").
+- Secondary CTA (e.g., "تواصل معنا").
+
+Languages:
+- Arabic is the default language (RTL layout).
+- English as a secondary option.
+- Language switcher at the top.
+- Clean typography suitable for Arabic and English.
+- Text content should feel natural, professional, and enterprise-focused.
+
+Sections:
+- About Us:
+  - Emphasize Saudi expertise, local regulations, and enterprise experience.
+- Services:
+  - Web & Mobile Development
+  - Enterprise Systems (ERP, CRM)
+  - Government & Semi-Government Solutions
+  - Cloud & DevOps
+  - AI & Data Analytics
+- Why Choose Us:
+  - Saudi market expertise
+  - Vision 2030 alignment
+  - Security & scalability
+  - Long-term partnerships
+- Portfolio / Success Stories:
+  - Use realistic placeholders.
+  - Include metrics (performance improvement, cost reduction).
+- Clients & Partners:
+  - Logo placeholders with hover animations.
+- Contact Section:
+  - Modern form with subtle animations.
+  - Saudi contact style (professional & enterprise tone).
+
+Design & Branding:
+- Color palette inspired by Saudi tech brands:
+  - Deep green, dark blue, white, soft gold accents.
+- Modern card-based layout.
+- Premium spacing and typography.
+- Smooth scrolling.
+- Hover animations on cards and buttons.
+- Subtle section reveal animations (fade, slide).
+
+Unique & Attractive Ideas:
+- Animated statistics section (e.g., عدد المشاريع، سنوات الخبرة).
+- Interactive timeline showing company growth.
+- Vision 2030 inspired micro-animations.
+- Glassmorphism or soft shadows for depth.
+- Cursor hover effects for a premium feel.
+- Animated icons instead of static ones.
+- Sticky navigation with smooth transitions.
+- Dark/light mode toggle

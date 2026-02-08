@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
+import { useEffect, useState } from "react";
 
 function Router() {
   return (
@@ -16,6 +17,13 @@ function Router() {
 }
 
 function App() {
+  const [lang, setLang] = useState<"ar" | "en">("ar");
+
+  useEffect(() => {
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
