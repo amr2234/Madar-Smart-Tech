@@ -4,35 +4,54 @@ import portfolio1 from "@/assets/portfolio-1.png";
 import portfolio2 from "@/assets/portfolio-2.png";
 import portfolio3 from "@/assets/portfolio-3.png";
 
-const projects = [
-  {
-    title: "FinTech Dashboard",
-    category: "Web Application",
-    image: portfolio1,
-    tags: ["React", "Finance", "Dashboard"]
-  },
-  {
-    title: "Riyadh Delivery App",
-    category: "Mobile Application",
-    image: portfolio2,
-    tags: ["Flutter", "iOS", "Android"]
-  },
-  {
-    title: "GovCloud Infrastructure",
-    category: "Cloud Solutions",
-    image: portfolio3,
-    tags: ["AWS", "Security", "Infrastructure"]
-  }
-];
+interface PortfolioProps {
+  lang: "ar" | "en";
+}
 
-export default function Portfolio() {
+export default function Portfolio({ lang }: PortfolioProps) {
+  const isAr = lang === "ar";
+
+  const t = {
+    ar: {
+      badge: "أعمالنا",
+      title: "مشاريع مميزة",
+      viewProject: "عرض دراسة الحالة"
+    },
+    en: {
+      badge: "Our Portfolio",
+      title: "Featured Projects",
+      viewProject: "View Case Study"
+    }
+  }[lang];
+
+  const projects = [
+    {
+      title: isAr ? "لوحة تحكم التقنية المالية" : "FinTech Dashboard",
+      category: isAr ? "تطبيق ويب" : "Web Application",
+      image: portfolio1,
+      tags: ["React", "Finance", "Dashboard"]
+    },
+    {
+      title: isAr ? "تطبيق توصيل الرياض" : "Riyadh Delivery App",
+      category: isAr ? "تطبيق جوال" : "Mobile Application",
+      image: portfolio2,
+      tags: ["Flutter", "iOS", "Android"]
+    },
+    {
+      title: isAr ? "بنية السحابة الحكومية" : "GovCloud Infrastructure",
+      category: isAr ? "حلول سحابية" : "Cloud Solutions",
+      image: portfolio3,
+      tags: ["AWS", "Security", "Infrastructure"]
+    }
+  ];
+
   return (
     <section id="portfolio" className="py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
           <div className="max-w-2xl">
-            <h2 className="text-sm font-bold text-primary uppercase tracking-widest mb-2">Our Portfolio</h2>
-            <h3 className="text-3xl md:text-4xl font-serif font-bold text-foreground">Featured Projects</h3>
+            <h2 className="text-sm font-bold text-primary uppercase tracking-widest mb-2">{t.badge}</h2>
+            <h3 className="text-3xl md:text-4xl font-serif font-bold text-foreground">{t.title}</h3>
           </div>
           <div className="flex gap-2">
             {/* Filter buttons could go here */}
@@ -56,7 +75,7 @@ export default function Portfolio() {
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                   <span className="text-white font-medium border border-white/30 px-6 py-2 rounded-full backdrop-blur-sm">View Case Study</span>
+                   <span className="text-white font-medium border border-white/30 px-6 py-2 rounded-full backdrop-blur-sm">{t.viewProject}</span>
                 </div>
               </div>
               <div className="space-y-2">

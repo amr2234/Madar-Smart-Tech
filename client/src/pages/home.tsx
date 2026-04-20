@@ -24,10 +24,10 @@ export default function Home() {
         <About lang={lang} />
         <Services lang={lang} />
         <WhyChooseUs lang={lang} />
-        <Portfolio />
-        <Contact />
+        <Portfolio lang={lang} />
+        <Contact lang={lang} />
       </div>
-      <Footer />
+      <Footer lang={lang} />
     </div>
   );
 }

@@ -32,18 +32,18 @@ export default function Hero({ lang }: HeroProps) {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
       {/* Video Background with overlay */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 bg-black">
         <video
           autoPlay
           loop
           muted
           playsInline
-          className="w-full h-full object-cover opacity-60"
+          className="w-full h-full object-cover opacity-50"
         >
           <source src={heroVideo} type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/60" />
-        <div className="absolute inset-0 bg-primary/20 mix-blend-color" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black/90" />
+        <div className="absolute inset-0 bg-primary/30 mix-blend-multiply" />
       </div>
 
       <div className="container mx-auto px-4 md:px-8 z-10 relative pt-20">
@@ -62,7 +62,7 @@ export default function Hero({ lang }: HeroProps) {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="text-6xl md:text-8xl font-serif font-bold leading-[1.1] mb-8"
+            className="text-6xl md:text-8xl font-serif font-bold leading-[1.1] mb-8 drop-shadow-lg"
           >
             {isAr ? (
               <>نمكن <span className="gradient-text">رؤية 2030</span><br/>بأحدث التقنيات</>
@@ -75,7 +75,7 @@ export default function Hero({ lang }: HeroProps) {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-            className="text-xl md:text-2xl text-white/80 mb-12 max-w-2xl mx-auto leading-relaxed font-light"
+            className="text-xl md:text-2xl text-white/90 mb-12 max-w-2xl mx-auto leading-relaxed font-light drop-shadow-md"
           >
             {t.subtext}
           </motion.p>
