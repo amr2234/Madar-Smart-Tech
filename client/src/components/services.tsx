@@ -76,13 +76,18 @@ export default function Services({ lang = "ar" }: ServicesProps) {
   const isAr = lang === "ar";
   
   return (
-    <section id="services" className="py-24 bg-muted/30">
-      <div className="container mx-auto px-4">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-sm font-bold text-primary uppercase tracking-widest mb-2">
+    <section id="services" className="py-32 bg-muted/30 relative overflow-hidden">
+      <div className="absolute top-1/4 -left-64 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px]" />
+      <div className="absolute bottom-1/4 -right-64 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px]" />
+      
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="text-center max-w-3xl mx-auto mb-24">
+          <span className="inline-flex items-center gap-2 text-sm font-bold text-primary uppercase tracking-[0.2em] mb-6">
+            <span className="w-8 h-1 bg-secondary rounded-full" />
             {isAr ? "خبراتنا" : "Our Expertise"}
-          </h2>
-          <h3 className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-4">
+            <span className="w-8 h-1 bg-secondary rounded-full" />
+          </span>
+          <h3 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-6 leading-tight">
             {isAr ? "حلول رقمية شاملة" : "Comprehensive Digital Solutions"}
           </h3>
           <p className="text-muted-foreground text-lg">
@@ -101,17 +106,18 @@ export default function Services({ lang = "ar" }: ServicesProps) {
         >
           {services.map((service, index) => (
             <motion.div key={index} variants={item}>
-              <Card className="h-full border-none shadow-lg hover:shadow-xl transition-shadow duration-300 group hover:-translate-y-1">
-                <CardHeader>
-                  <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary transition-colors duration-300">
-                    <service.icon className="w-7 h-7 text-primary group-hover:text-white transition-colors duration-300" />
+              <Card className="h-full border border-border/50 bg-background/50 backdrop-blur-sm shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] transition-all duration-500 group hover:-translate-y-2 rounded-[2rem] overflow-hidden relative">
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <CardHeader className="p-8 pb-4 relative z-10">
+                  <div className="w-16 h-16 rounded-2xl bg-white shadow-sm border border-border/50 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:border-primary/20 group-hover:shadow-primary/10 transition-all duration-500">
+                    <service.icon className="w-8 h-8 text-primary" />
                   </div>
-                  <CardTitle className="text-xl font-bold mb-2">
+                  <CardTitle className="text-2xl font-bold mb-2">
                     {isAr ? service.title.ar : service.title.en}
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <CardDescription className="text-base leading-relaxed">
+                <CardContent className="px-8 pb-8 relative z-10">
+                  <CardDescription className="text-lg leading-relaxed text-muted-foreground group-hover:text-foreground/80 transition-colors">
                     {isAr ? service.description.ar : service.description.en}
                   </CardDescription>
                 </CardContent>

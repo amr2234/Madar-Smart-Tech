@@ -50,8 +50,12 @@ export default function About({ lang = "ar" }: AboutProps) {
   const t = content[lang];
 
   return (
-    <section id="about" className="py-32 bg-background overflow-hidden">
-      <div className="container mx-auto px-4 md:px-8">
+    <section id="about" className="py-32 bg-background overflow-hidden relative">
+      {/* Decorative background elements */}
+      <div className="absolute top-0 right-0 w-1/3 h-full bg-primary/[0.02] -skew-x-12 transform origin-top-right" />
+      <div className="absolute bottom-0 left-0 w-64 h-64 bg-secondary/5 rounded-full blur-[100px]" />
+      
+      <div className="container mx-auto px-4 md:px-8 relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-20">
           <motion.div 
             initial={{ opacity: 0, x: isAr ? 50 : -50 }}
@@ -97,10 +101,11 @@ export default function About({ lang = "ar" }: AboutProps) {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="lg:w-1/2"
           >
-            <span className="inline-block text-xs font-bold text-primary uppercase tracking-[0.2em] mb-4 border-b-2 border-secondary/50 pb-1">
+            <span className="inline-flex items-center gap-2 text-sm font-bold text-primary uppercase tracking-[0.2em] mb-6">
+              <span className="w-8 h-1 bg-secondary rounded-full" />
               {t.tag}
             </span>
-            <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-8 leading-tight">
+            <h2 className="text-4xl md:text-6xl font-serif font-bold text-foreground mb-8 leading-[1.1]">
               {t.title}
             </h2>
             <p className="text-muted-foreground text-xl mb-6 leading-relaxed font-light">

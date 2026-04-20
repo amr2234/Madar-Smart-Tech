@@ -41,17 +41,23 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
   return (
     <nav
       className={cn(
-        "fixed w-full z-50 transition-all duration-300",
+        "fixed w-full z-50 transition-all duration-500",
         scrolled
-          ? "bg-background/90 backdrop-blur-md shadow-md py-4"
-          : "bg-transparent py-6"
+          ? "bg-background/80 backdrop-blur-xl shadow-sm border-b border-white/10 py-4"
+          : "bg-gradient-to-b from-black/60 to-transparent py-6"
       )}
     >
       <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
-        <Link href="/" className="text-2xl font-serif font-bold text-primary flex items-center gap-2 cursor-pointer">
-          <span className="bg-primary text-white w-10 h-10 flex items-center justify-center rounded-lg">AR</span>
-          <span className={cn("transition-colors", scrolled ? "text-foreground" : "text-white")}>
-            {isAr ? "الريادة" : "Al-Riyadah"}
+        <Link href="/" className="text-2xl font-serif font-bold text-primary flex items-center gap-3 cursor-pointer group">
+          <div className="relative flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-tertiary overflow-hidden shadow-lg group-hover:shadow-primary/30 transition-all duration-300">
+            <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity" />
+            <span className="text-white font-bold text-lg relative z-10">AR</span>
+          </div>
+          <span className={cn(
+            "transition-colors duration-300 tracking-tight", 
+            scrolled ? "text-foreground" : "text-white drop-shadow-md"
+          )}>
+            {isAr ? "الريادة للتقنية" : "Al-Riyadah Tech"}
           </span>
         </Link>
 
@@ -80,7 +86,7 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
 
           <Button 
             variant="default" 
-            className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-semibold"
+            className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-semibold rounded-full px-6 h-11 transition-transform hover:scale-105 shadow-[0_0_15px_-3px_rgba(250,204,21,0.3)]"
             onClick={() => scrollToSection("#contact")}
           >
             {isAr ? "ابدأ مشروعك" : "Get a Quote"}

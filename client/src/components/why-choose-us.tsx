@@ -68,7 +68,7 @@ export default function WhyChooseUs({ lang = "ar" }: WhyProps) {
   const t = content[lang];
 
   return (
-    <section id="why-us" className="py-32 bg-primary text-white relative overflow-hidden">
+    <section id="why-us" className="py-32 bg-gradient-to-b from-primary to-tertiary text-white relative overflow-hidden">
       <div className="absolute inset-0 opacity-[0.03]" 
         style={{ 
           backgroundImage: "radial-gradient(circle at 2px 2px, white 1px, transparent 0)", 

@@ -26,6 +26,9 @@
   --color-secondary: hsl(var(--secondary));
   --color-secondary-foreground: hsl(var(--secondary-foreground));
   
+  --color-tertiary: hsl(var(--tertiary));
+  --color-tertiary-foreground: hsl(var(--tertiary-foreground));
+  
   --color-muted: hsl(var(--muted));
   --color-muted-foreground: hsl(var(--muted-foreground));
   
@@ -63,6 +66,10 @@
   --secondary: 43 96% 56%;
   --secondary-foreground: 224 71% 4%;
 
+  /* Deep Emerald - New tertiary for depth */
+  --tertiary: 160 84% 12%;
+  --tertiary-foreground: 210 40% 98%;
+
   --muted: 220 14.3% 95.9%;
   --muted-foreground: 220 8.9% 46.1%;
 
@@ -94,10 +101,22 @@
   .glass-card {
     @apply bg-white/70 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.05)];
   }
+  .glass-card-dark {
+    @apply bg-black/40 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+  }
   .gradient-text {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-primary/80 to-secondary;
   }
+  .gradient-text-light {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-white/90 to-secondary/80;
+  }
   .hero-gradient {
     background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.4) 100%);
+  }
+  .gold-glow {
+    box-shadow: 0 0 40px -10px rgba(250, 204, 21, 0.3);
+  }
+  .emerald-glow {
+    box-shadow: 0 0 40px -10px rgba(4, 89, 58, 0.4);
   }
 }

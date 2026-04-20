@@ -46,36 +46,59 @@ export default function Hero({ lang }: HeroProps) {
         <div className="absolute inset-0 bg-primary/30 mix-blend-multiply" />
       </div>
 
-      <div className="container mx-auto px-4 md:px-8 z-10 relative pt-20">
-        <div className={`max-w-4xl mx-auto text-center text-white`}>
+      <div className="container mx-auto px-4 md:px-8 z-10 relative pt-32 pb-20 min-h-screen flex flex-col justify-center">
+        <div className={`max-w-5xl mx-auto text-center text-white relative`}>
+          {/* Decorative glowing orbs behind text */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-primary/20 blur-[120px] rounded-full pointer-events-none" />
+          
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 30, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="relative z-10"
           >
-            <span className="inline-block py-2 px-6 rounded-full bg-white/10 border border-white/20 text-secondary backdrop-blur-md text-sm font-bold tracking-widest uppercase mb-10">
-              {t.badge}
-            </span>
+            <div className="inline-flex items-center gap-2 py-2 px-6 rounded-full bg-white/10 border border-white/20 backdrop-blur-md mb-10 shadow-[0_4px_20px_rgba(0,0,0,0.2)]">
+              <span className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
+              <span className="text-secondary text-sm font-bold tracking-widest uppercase">
+                {t.badge}
+              </span>
+            </div>
           </motion.div>
           
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="text-6xl md:text-8xl font-serif font-bold leading-[1.1] mb-8 drop-shadow-lg"
+            transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-serif font-bold leading-[1.05] mb-8 drop-shadow-2xl relative z-10"
           >
             {isAr ? (
-              <>نمكن <span className="gradient-text">رؤية 2030</span><br/>بأحدث التقنيات</>
+              <>نمكن <span className="gradient-text-light relative inline-block">
+                  رؤية 2030
+                  <motion.span 
+                    className="absolute -bottom-2 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-secondary to-transparent"
+                    initial={{ scaleX: 0, opacity: 0 }}
+                    animate={{ scaleX: 1, opacity: 1 }}
+                    transition={{ delay: 1.2, duration: 1.5, ease: "circOut" }}
+                  />
+                </span><br/>بأحدث التقنيات</>
             ) : (
-              <>Empowering <span className="gradient-text">Vision 2030</span><br/>with Modern Tech</>
+              <>Empowering <span className="gradient-text-light relative inline-block">
+                  Vision 2030
+                  <motion.span 
+                    className="absolute -bottom-2 left-0 w-full h-[3px] bg-gradient-to-r from-transparent via-secondary to-transparent"
+                    initial={{ scaleX: 0, opacity: 0 }}
+                    animate={{ scaleX: 1, opacity: 1 }}
+                    transition={{ delay: 1.2, duration: 1.5, ease: "circOut" }}
+                  />
+                </span><br/>with Modern Tech</>
             )}
           </motion.h1>
           
           <motion.p
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-            className="text-xl md:text-2xl text-white/90 mb-12 max-w-2xl mx-auto leading-relaxed font-light drop-shadow-md"
+            transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="text-xl md:text-2xl text-white/90 mb-14 max-w-3xl mx-auto leading-relaxed font-light drop-shadow-md relative z-10"
           >
             {t.subtext}
           </motion.p>
@@ -83,13 +106,13 @@ export default function Hero({ lang }: HeroProps) {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6, ease: "easeOut" }}
-            className="flex flex-col sm:flex-row gap-6 justify-center"
+            transition={{ duration: 0.8, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col sm:flex-row gap-6 justify-center items-center relative z-10"
           >
-            <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-bold px-10 h-16 text-lg rounded-2xl shadow-2xl shadow-secondary/20 transition-all hover:scale-105">
-              {t.primaryCTA} {isAr ? <ArrowLeft className="mr-2 w-5 h-5" /> : <ArrowRight className="ml-2 w-5 h-5" />}
+            <Button size="lg" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-bold px-10 h-16 text-lg rounded-full shadow-[0_0_30px_-5px_rgba(250,204,21,0.4)] transition-all hover:scale-105 hover:shadow-[0_0_40px_-5px_rgba(250,204,21,0.6)] w-full sm:w-auto">
+              {t.primaryCTA} {isAr ? <ArrowLeft className="mr-3 w-5 h-5" /> : <ArrowRight className="ml-3 w-5 h-5" />}
             </Button>
-            <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 hover:border-white/60 h-16 text-lg backdrop-blur-md rounded-2xl transition-all">
+            <Button size="lg" variant="outline" className="border-white/30 text-white hover:bg-white/10 hover:border-white/60 h-16 px-10 text-lg backdrop-blur-md rounded-full transition-all w-full sm:w-auto">
               {t.secondaryCTA}
             </Button>
           </motion.div>
