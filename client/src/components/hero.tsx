@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Play } from "lucide-react";
-import heroVideo from "@/assets/hero-loop.mp4";
+import heroVideo from "@/assets/hero-loop-hq.mp4";
 
 interface HeroProps {
   lang: "ar" | "en";
