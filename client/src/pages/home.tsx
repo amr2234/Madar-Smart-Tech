@@ -4,7 +4,6 @@ import About from "@/components/about";
 import Services from "@/components/services";
 import WhyChooseUs from "@/components/why-choose-us";
 import Portfolio from "@/components/portfolio";
-import Testimonials from "@/components/testimonials";
 import Contact from "@/components/contact";
 import Footer from "@/components/footer";
 import { useState, useEffect } from "react";
@@ -26,7 +25,6 @@ export default function Home() {
         <Services lang={lang} />
         <WhyChooseUs lang={lang} />
         <Portfolio lang={lang} />
-        <Testimonials lang={lang} />
         <Contact lang={lang} />
       </div>
       <Footer lang={lang} />
