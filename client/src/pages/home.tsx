@@ -23,7 +23,6 @@ export default function Home() {
       <div className="relative z-10">
         <About lang={lang} />
         <Services lang={lang} />
-        <WhyChooseUs lang={lang} />
         <Portfolio lang={lang} />
         <Contact lang={lang} />
       </div>

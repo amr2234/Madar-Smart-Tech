@@ -76,18 +76,18 @@ export default function Services({ lang = "ar" }: ServicesProps) {
   const isAr = lang === "ar";
   
   return (
-    <section id="services" className="py-32 bg-muted/30 relative overflow-hidden">
+    <section id="services" className="py-16 md:py-24 lg:py-32 bg-muted/30 relative overflow-hidden">
       <div className="absolute top-1/4 -left-64 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px]" />
       <div className="absolute bottom-1/4 -right-64 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px]" />
       
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-24">
-          <span className="inline-flex items-center gap-2 text-sm font-bold text-primary uppercase tracking-[0.2em] mb-6">
+        <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16 lg:mb-24">
+          <span className="inline-flex items-center gap-2 text-lg md:text-xl font-bold text-primary uppercase tracking-[0.2em] mb-6">
             <span className="w-8 h-1 bg-secondary rounded-full" />
             {isAr ? "خبراتنا" : "Our Expertise"}
             <span className="w-8 h-1 bg-secondary rounded-full" />
           </span>
-          <h3 className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-6 leading-tight">
+          <h3 className="text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-foreground mb-4 md:mb-6 leading-tight">
             {isAr ? "حلول رقمية شاملة" : "Comprehensive Digital Solutions"}
           </h3>
           <p className="text-muted-foreground text-lg">
@@ -106,7 +106,7 @@ export default function Services({ lang = "ar" }: ServicesProps) {
         >
           {services.map((service, index) => (
             <motion.div key={index} variants={item}>
-              <Card className="h-full border border-border/50 bg-background/50 backdrop-blur-sm shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] transition-all duration-500 group hover:-translate-y-2 rounded-[2rem] overflow-hidden relative">
+              <Card className="h-full border border-border/50 bg-background/50 backdrop-blur-sm shadow-sm hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] transition-all duration-500 group hover:-translate-y-2 rounded-[2rem] overflow-hidden relative focus-within:ring-2 focus-within:ring-primary/20">
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 <CardHeader className="p-8 pb-4 relative z-10">
                   <div className="w-16 h-16 rounded-2xl bg-white shadow-sm border border-border/50 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:border-primary/20 group-hover:shadow-primary/10 transition-all duration-500">

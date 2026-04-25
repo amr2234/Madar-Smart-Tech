@@ -48,7 +48,7 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
       )}
     >
       <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
-        <Link href="/" className="text-2xl font-serif font-bold text-primary flex items-center gap-3 cursor-pointer group">
+        <Link href="/" className="text-2xl font-serif font-bold text-primary flex items-center gap-3 cursor-pointer group" aria-label="Home">
           <div className="relative flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-tertiary overflow-hidden shadow-lg group-hover:shadow-primary/30 transition-all duration-300">
             <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity" />
             <span className="text-white font-bold text-lg relative z-10">AR</span>
@@ -57,7 +57,7 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
             "transition-colors duration-300 tracking-tight", 
             scrolled ? "text-foreground" : "text-white drop-shadow-md"
           )}>
-            {isAr ? "الريادة للتقنية" : "Al-Riyadah Tech"}
+            {isAr ? "مدار التقنيات الذكية" : "Madar Smart Tech"}
           </span>
         </Link>
 
@@ -68,7 +68,7 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
               key={link.name}
               onClick={() => scrollToSection(link.href)}
               className={cn(
-                "text-sm font-medium hover:text-secondary transition-colors",
+                "text-sm font-medium hover:text-secondary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary",
                 scrolled ? "text-foreground" : "text-white/90"
               )}
             >
@@ -78,7 +78,8 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
           
           <button 
             onClick={() => onLangChange(isAr ? "en" : "ar")}
-            className={cn("flex items-center gap-1 text-sm font-medium", scrolled ? "text-foreground" : "text-white")}
+            className={cn("flex items-center gap-1 text-sm font-medium hover:opacity-80 transition-opacity", scrolled ? "text-foreground" : "text-white")}
+            aria-label={isAr ? "Switch to English" : "التبديل إلى العربية"}
           >
             <Globe className="w-4 h-4" />
             {isAr ? "English" : "العربية"}
@@ -86,8 +87,9 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
 
           <Button 
             variant="default" 
-            className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-semibold rounded-full px-6 h-11 transition-transform hover:scale-105 shadow-[0_0_15px_-3px_rgba(250,204,21,0.3)]"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-full px-6 h-11 transition-all hover:scale-105 shadow-[0_0_15px_-3px_rgba(16,185,129,0.4)] active:scale-95"
             onClick={() => scrollToSection("#contact")}
+            aria-label={isAr ? "احصل على عرض سعر" : "Get a quote"}
           >
             {isAr ? "ابدأ مشروعك" : "Get a Quote"}
           </Button>
@@ -95,10 +97,11 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
 
         {/* Mobile Nav Toggle */}
         <button
-          className="md:hidden text-primary"
+          className="md:hidden" 
           onClick={() => setIsOpen(!isOpen)}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
         >
-          {isOpen ? <X /> : <Menu className={scrolled ? "text-foreground" : "text-white"} />}
+          {isOpen ? <X className={scrolled ? "text-foreground" : "text-white"} /> : <Menu className={scrolled ? "text-foreground" : "text-white"} />}
         </button>
       </div>
 
@@ -109,7 +112,7 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
             <button
               key={link.name}
               onClick={() => scrollToSection(link.href)}
-              className="text-right py-2 font-medium hover:text-primary"
+              className={`py-2 font-medium hover:text-primary text-${isAr ? 'right' : 'left'}`}
             >
               {link.name}
             </button>
@@ -119,13 +122,13 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
               onLangChange(isAr ? "en" : "ar");
               setIsOpen(false);
             }}
-            className="text-right py-2 font-medium flex items-center justify-end gap-2"
+            className={`py-2 font-medium flex items-center ${isAr ? 'justify-end' : 'justify-start'} gap-2`}
           >
             <Globe className="w-4 h-4" />
             {isAr ? "English" : "العربية"}
           </button>
           <Button 
-            className="w-full bg-secondary text-secondary-foreground"
+            className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90 transition-all hover:scale-105"
             onClick={() => scrollToSection("#contact")}
           >
             {isAr ? "ابدأ مشروعك" : "Get a Quote"}
