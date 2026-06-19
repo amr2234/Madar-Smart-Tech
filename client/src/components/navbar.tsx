@@ -1,140 +1,37 @@
-import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Globe } from "lucide-react";
-import { useState, useEffect } from "react";
+import { Menu, X, Globe2 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
-interface NavbarProps {
-  lang: "ar" | "en";
-  onLangChange: (lang: "ar" | "en") => void;
-}
+interface Props { lang: "ar" | "en"; onLangChange: (lang: "ar" | "en") => void; }
 
-export default function Navbar({ lang, onLangChange }: NavbarProps) {
-  const [isOpen, setIsOpen] = useState(false);
+export default function Navbar({ lang, onLangChange }: Props) {
+  const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const isAr = lang === "ar";
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const navLinks = [
-    { name: isAr ? "عن الشركة" : "About", href: "#about" },
-    { name: isAr ? "خدماتنا" : "Services", href: "#services" },
-    { name: isAr ? "لماذا نحن" : "Why Us", href: "#why-us" },
-    { name: isAr ? "أعمالنا" : "Portfolio", href: "#portfolio" },
-    { name: isAr ? "اتصل بنا" : "Contact", href: "#contact" },
+  const ar = lang === "ar";
+  useEffect(() => { const fn = () => setScrolled(scrollY > 24); fn(); addEventListener("scroll", fn); return () => removeEventListener("scroll", fn); }, []);
+  useEffect(() => { setOpen(false); }, [lang]);
+  const links = [
+    [ar ? "عن مدار" : "About", "#about"], [ar ? "خدماتنا" : "Services", "#services"],
+    [ar ? "لماذا مدار" : "Why Madar", "#why-us"], [ar ? "أعمالنا" : "Work", "#portfolio"], [ar ? "تواصل معنا" : "Contact", "#contact"],
   ];
-
-  const scrollToSection = (id: string) => {
-    setIsOpen(false);
-    const element = document.querySelector(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  return (
-    <nav
-      className={cn(
-        "fixed w-full z-50 transition-all duration-500",
-        scrolled
-          ? "bg-background/80 backdrop-blur-xl shadow-sm border-b border-white/10 py-4"
-          : "bg-gradient-to-b from-black/60 to-transparent py-6"
-      )}
-    >
-      <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
-        <Link href="/" className="text-2xl font-serif font-bold text-primary flex items-center gap-3 cursor-pointer group" aria-label="Home">
-          <div className="relative flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-tertiary overflow-hidden shadow-lg group-hover:shadow-primary/30 transition-all duration-300">
-            <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity" />
-            <span className="text-white font-bold text-lg relative z-10">AR</span>
-          </div>
-          <span className={cn(
-            "transition-colors duration-300 tracking-tight", 
-            scrolled ? "text-foreground" : "text-white drop-shadow-md"
-          )}>
-            {isAr ? "مدار التقنيات الذكية" : "Madar Smart Tech"}
-          </span>
-        </Link>
-
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <button
-              key={link.name}
-              onClick={() => scrollToSection(link.href)}
-              className={cn(
-                "text-sm font-medium hover:text-secondary transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary",
-                scrolled ? "text-foreground" : "text-white/90"
-              )}
-            >
-              {link.name}
-            </button>
-          ))}
-          
-          <button 
-            onClick={() => onLangChange(isAr ? "en" : "ar")}
-            className={cn("flex items-center gap-1 text-sm font-medium hover:opacity-80 transition-opacity", scrolled ? "text-foreground" : "text-white")}
-            aria-label={isAr ? "Switch to English" : "التبديل إلى العربية"}
-          >
-            <Globe className="w-4 h-4" />
-            {isAr ? "English" : "العربية"}
-          </button>
-
-          <Button 
-            variant="default" 
-            className="bg-primary hover:bg-primary/90 text-primary-foreground font-semibold rounded-full px-6 h-11 transition-all hover:scale-105 shadow-[0_0_15px_-3px_rgba(16,185,129,0.4)] active:scale-95"
-            onClick={() => scrollToSection("#contact")}
-            aria-label={isAr ? "احصل على عرض سعر" : "Get a quote"}
-          >
-            {isAr ? "ابدأ مشروعك" : "Get a Quote"}
-          </Button>
-        </div>
-
-        {/* Mobile Nav Toggle */}
-        <button
-          className="md:hidden" 
-          onClick={() => setIsOpen(!isOpen)}
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-        >
-          {isOpen ? <X className={scrolled ? "text-foreground" : "text-white"} /> : <Menu className={scrolled ? "text-foreground" : "text-white"} />}
-        </button>
+  const go = (href: string) => { document.querySelector(href)?.scrollIntoView({ behavior: "smooth" }); setOpen(false); };
+  return <nav aria-label={ar ? "التنقل الرئيسي" : "Main navigation"} className={cn("fixed inset-x-0 top-0 z-50 transition-all duration-300", scrolled ? "border-b border-black/5 bg-white/90 py-3 shadow-sm backdrop-blur-xl" : "bg-gradient-to-b from-black/70 to-transparent py-5")}>
+    <div className="container mx-auto flex items-center justify-between px-4 md:px-6">
+      <button onClick={() => scrollTo({top:0,behavior:"smooth"})} className="flex items-center gap-3 rounded-xl" aria-label={ar ? "الرئيسية" : "Home"}>
+        <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-800 font-bold text-white shadow-lg">M</span>
+        <span className={cn("text-lg font-bold transition-colors", scrolled ? "text-slate-900" : "text-white")}>{ar ? "مدار للتقنية" : "Madar Smart Tech"}</span>
+      </button>
+      <div className="hidden items-center gap-6 lg:flex">
+        {links.map(([label, href]) => <button key={href} onClick={() => go(href)} className={cn("rounded text-sm font-medium transition-colors hover:text-emerald-500", scrolled ? "text-slate-700" : "text-white/85")}>{label}</button>)}
+        <button onClick={() => onLangChange(ar ? "en" : "ar")} className={cn("flex items-center gap-2 rounded text-sm", scrolled ? "text-slate-700" : "text-white")}><Globe2 className="h-4 w-4" />{ar ? "English" : "العربية"}</button>
+        <Button onClick={() => go("#contact")} className="rounded-full bg-emerald-600 px-6 text-white hover:bg-emerald-500">{ar ? "ابدأ مشروعك" : "Start a project"}</Button>
       </div>
-
-      {/* Mobile Menu */}
-      {isOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-background/95 backdrop-blur-md border-t border-border p-4 flex flex-col gap-4 shadow-lg">
-          {navLinks.map((link) => (
-            <button
-              key={link.name}
-              onClick={() => scrollToSection(link.href)}
-              className={`py-2 font-medium hover:text-primary text-${isAr ? 'right' : 'left'}`}
-            >
-              {link.name}
-            </button>
-          ))}
-          <button 
-            onClick={() => {
-              onLangChange(isAr ? "en" : "ar");
-              setIsOpen(false);
-            }}
-            className={`py-2 font-medium flex items-center ${isAr ? 'justify-end' : 'justify-start'} gap-2`}
-          >
-            <Globe className="w-4 h-4" />
-            {isAr ? "English" : "العربية"}
-          </button>
-          <Button 
-            className="w-full bg-secondary text-secondary-foreground hover:bg-secondary/90 transition-all hover:scale-105"
-            onClick={() => scrollToSection("#contact")}
-          >
-            {isAr ? "ابدأ مشروعك" : "Get a Quote"}
-          </Button>
-        </div>
-      )}
-    </nav>
-  );
+      <button className={cn("rounded-lg p-2 lg:hidden", scrolled ? "text-slate-900" : "text-white")} onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? (ar ? "إغلاق القائمة" : "Close menu") : (ar ? "فتح القائمة" : "Open menu")}>{open ? <X /> : <Menu />}</button>
+    </div>
+    {open && <div id="mobile-nav" className="mx-3 mt-3 flex flex-col gap-1 rounded-2xl border bg-white p-3 shadow-xl lg:hidden">
+      {links.map(([label, href]) => <button key={href} onClick={() => go(href)} className={cn("rounded-xl px-4 py-3 font-medium hover:bg-emerald-50", ar ? "text-right" : "text-left")}>{label}</button>)}
+      <button onClick={() => onLangChange(ar ? "en" : "ar")} className="flex items-center gap-2 rounded-xl px-4 py-3 font-medium hover:bg-emerald-50"><Globe2 className="h-4 w-4" />{ar ? "English" : "العربية"}</button>
+    </div>}
+  </nav>;
 }
